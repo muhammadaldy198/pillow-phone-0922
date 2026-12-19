@@ -1,24 +1,22 @@
 from pathlib import Path
 
-# Pillow alibi, accomplice mechanism. The pillow is not a
-# witness, it committed the act: it hid his phone at 6 AM and
-# he has been negotiating with a cushion ever since. Victim is
-# the sleeper, actor is the pillow, consequence is ongoing,
-# unlike the courtroom exhibit line or the snooze-button alibi,
-# which only testify; this pillow pleads guilty with pride.
+# Pillow alibi, receipt-chain mechanism. The pillow sold
+# the alarm slot and kept the receipt, so the sleeper's
+# morning is now someone else's. Actor pillow, victim
+# sleeper, consequence receipt #8841 paid.
 LINE = (
-    "I hid his phone inside myself at 6 AM. He has been "
-    "negotiating with a cushion ever since."
+    "I sold his 6 AM alarm to the cat, receipt #8841. "
+    "He negotiated with the snooze button instead."
 )
 
 
 def main() -> None:
-    if not 1 <= len(LINE) <= 140:
-        raise ValueError("line must fit the cap")
+    if not 1 <= len(LINE) <= 120:
+        raise ValueError("line must be 1 to 120 characters")
     if LINE != LINE.strip() or "\n" in LINE:
         raise ValueError("one trimmed line")
-    if "negotiating" not in LINE:
-        raise ValueError("the consequence is the joke")
+    if "receipt" not in LINE:
+        raise ValueError("the receipt is the joke")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
